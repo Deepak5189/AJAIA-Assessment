@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Ajaia Docs — Shared workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Ajaia Docs home"><span class="brand-mark">a.</span><span>ajaia<span class="brand-light">docs</span></span></a>
+      <button id="newDoc" class="new-doc"><span class="plus">＋</span> New document</button>
+      <button id="importButton" class="upload-doc"><span class="upload-icon">↑</span> Upload document</button><input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-filter="all"><span class="nav-icon">▤</span> All documents <span class="count" id="allCount">0</span></button>
+      <button class="nav-item" data-filter="owned"><span class="nav-icon">◧</span> Owned by me</button>
+      <button class="nav-item" data-filter="shared"><span class="nav-icon">↗</span> Shared with me</button>
+      <div class="sidebar-rule"></div>
+      <div class="section-head"><span class="nav-label">RECENT</span><button class="icon-button tiny" id="refreshDocs" title="Refresh documents" aria-label="Refresh documents">↻</button></div>
+      <div id="docList" class="doc-list"></div>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="green-dot"></span> Your workspace is up to date</div>
+        <div class="account-card"><div class="avatar" id="avatar">D</div><div class="account-text"><strong id="accountName">Deepak Singh</strong><small>Demo workspace</small></div><select id="userSelect" aria-label="Switch demo account"></select></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="crumbTitle">Welcome to Ajaia Docs</strong></div>
+        <select id="mobileDocSelect" class="mobile-doc-select" aria-label="Open document"></select>
+        <div class="top-actions"><span class="save-state" id="saveState"><i></i> Saved</span><button class="share-button" id="shareButton"><span>↗</span> Share</button><button class="icon-button more-button" title="More options" aria-label="More options">···</button></div>
+      </header>
+      <section class="editor-wrap">
+        <div class="document-meta"><div class="doc-label"><span class="doc-icon">▤</span><span id="docLabelText">DOCUMENT</span><span class="meta-dot">·</span><span id="docAccess">Owned by you</span></div><div id="sharedAvatars" class="avatar-stack"></div></div>
+        <input id="docTitle" class="title-input" value="Welcome to Ajaia Docs" maxlength="120" aria-label="Document title">
+        <div class="editor-subtitle">A shared space for getting good work done.</div>
+        <div class="toolbar" role="toolbar" aria-label="Text formatting">
+          <select id="blockStyle" aria-label="Text style"><option value="p">Paragraph</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select>
+          <input id="fontSize" class="font-size-input" type="number" min="8" max="48" step="1" value="14" title="Font size in pixels (8–48)" aria-label="Font size in pixels">
+          <span class="tool-divider"></span>
+          <button class="tool" data-command="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button class="tool italic" data-command="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button class="tool underline" data-command="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+          <span class="tool-divider"></span>
+          <button class="tool list-tool" data-command="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list">☷</button><button class="tool list-tool" data-command="insertOrderedList" title="Numbered list" aria-label="Numbered list">☰</button>
+          <span class="toolbar-spacer"></span>
+        </div>
+        <div id="editor" class="editor" contenteditable="true" role="textbox" aria-label="Document content" aria-multiline="true" spellcheck="true"></div>
+        <footer class="editor-footer"><span>Changes save automatically</span><span class="footer-separator">·</span><span>Edited <span id="editedAt">just now</span></span><span class="footer-spacer"></span><span class="word-count" id="wordCount">0 words</span></footer>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog id="shareDialog" class="share-dialog">
+    <div class="dialog-head"><div><span class="dialog-eyebrow">COLLABORATE</span><h2>Share document</h2></div><button id="closeShare" class="icon-button" aria-label="Close">×</button></div>
+    <p class="dialog-copy">Invite a teammate to read and edit this document.</p>
+    <div class="invite-row"><label class="sr-only" for="shareSelect">Choose a teammate</label><select id="shareSelect"></select><button id="inviteButton" class="invite-button">Invite</button></div>
+    <div class="access-heading">People with access <span>·</span> Anyone listed can edit</div>
+    <div id="accessList" class="access-list"></div>
+    <div class="dialog-foot"><span class="lock-icon">◉</span> Only invited people can access this document.</div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
