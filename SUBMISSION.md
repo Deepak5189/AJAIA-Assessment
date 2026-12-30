@@ -13,8 +13,8 @@
 
 ## Review links
 
-- Live deployment: not available in this workspace; local run instructions are in `README.md`.
-- Google Drive folder: 
-- Walkthrough video: 
+- Live deployment: https://ajaia-assessment-5zfs.onrender.com/
+- Google Drive folder: https://drive.google.com/drive/folders/1vtpJuoWt4wXaGbEM6J_wCltcLLoRMrey?usp=sharing
+- Walkthrough video: https://youtu.be/Wqyk5c891g4
 
-The application is a local runnable submission. The deployment, Drive folder link, and public walkthrough are outstanding external deliverables.
+The application is a local runnable submission. The deployment, Drive folder link, and public walkthrough are given above.
